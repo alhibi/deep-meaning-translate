@@ -20,6 +20,8 @@ export default defineConfig(
       "android-web",
       ".android-toolchain",
       "artifacts",
+      // The separate phone app: its own toolchain (oxlint, tsgo, bun test) under expo/.
+      "expo",
       // Generated corpus: large validated JSON-shaped modules with their own gates.
       "src/lib/culture/data",
     ],

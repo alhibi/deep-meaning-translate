@@ -81,6 +81,12 @@ export const takeEnrichmentToken = createLimiter(60, 1.5);
  */
 export const takeRepairToken = createLimiter(60, 1);
 
+/**
+ * Tone readings for the phone app: a deliberate, button-pressed request that returns four
+ * renderings at once. It is never sent while typing, so a small budget is a whole session.
+ */
+export const takeReadingsToken = createLimiter(20, 0.25);
+
 /** Cloud speech: synthesis costs more than a translation and is played, not typed. */
 export const takeSpeechToken = createLimiter(40, 1.2);
 
