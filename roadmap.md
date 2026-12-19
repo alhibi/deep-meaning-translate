@@ -35,7 +35,3 @@
 - [x] Working production preview (`npm run preview`) that replays `_headers` from the real worker build
 - [ ] Live-provider evidence: run `tests/eval/shadow_eval.ts` and a 20-sentence manual set in both directions with a real key
 - [ ] Wire the Python e2e suite into CI (needs a browser action) and add a distributed limiter at the hosting edge
-- [x] Separate phone app "صدى" under expo/: four-tone readings with back-reading, device history, real endpoint with tests
-- [ ] صدى live evidence: the translation provider answered "balance empty" on 2026-12-17, so no real reading has been seen yet — needs provider credit, then a real Arabic→German and German→Arabic run
-- [ ] صدى on a real phone: copy, keyboard and Arabic layout are checked in Quick view only
-

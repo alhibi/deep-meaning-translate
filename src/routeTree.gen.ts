@@ -20,7 +20,6 @@ import { Route as ApiElevenSpeakRouteImport } from './routes/api/eleven-speak'
 import { Route as ApiSpeakRouteImport } from './routes/api/speak'
 import { Route as ApiTranslateStreamRouteImport } from './routes/api/translate-stream'
 import { Route as ApiWeatherRouteImport } from './routes/api/weather'
-import { Route as ApiPublicReadingsRouteImport } from './routes/api/public/readings'
 import { Route as ApiWeatherPlaceRouteImport } from './routes/api/weather/place'
 import { Route as ApiNativeV1DictationTokenRouteImport } from './routes/api/native/v1/dictation-token'
 import { Route as ApiNativeV1ElevenSpeakRouteImport } from './routes/api/native/v1/eleven-speak'
@@ -85,11 +84,6 @@ const ApiTranslateStreamRoute = ApiTranslateStreamRouteImport.update({
 const ApiWeatherRoute = ApiWeatherRouteImport.update({
   id: '/api/weather',
   path: '/api/weather',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicReadingsRoute = ApiPublicReadingsRouteImport.update({
-  id: '/api/public/readings',
-  path: '/api/public/readings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiWeatherPlaceRoute = ApiWeatherPlaceRouteImport.update({
@@ -157,7 +151,6 @@ export interface FileRoutesByFullPath {
   '/api/speak': typeof ApiSpeakRoute
   '/api/translate-stream': typeof ApiTranslateStreamRoute
   '/api/weather': typeof ApiWeatherRouteWithChildren
-  '/api/public/readings': typeof ApiPublicReadingsRoute
   '/api/weather/place': typeof ApiWeatherPlaceRoute
   '/api/native/v1/dictation-token': typeof ApiNativeV1DictationTokenRoute
   '/api/native/v1/eleven-speak': typeof ApiNativeV1ElevenSpeakRoute
@@ -181,7 +174,6 @@ export interface FileRoutesByTo {
   '/api/speak': typeof ApiSpeakRoute
   '/api/translate-stream': typeof ApiTranslateStreamRoute
   '/api/weather': typeof ApiWeatherRouteWithChildren
-  '/api/public/readings': typeof ApiPublicReadingsRoute
   '/api/weather/place': typeof ApiWeatherPlaceRoute
   '/api/native/v1/dictation-token': typeof ApiNativeV1DictationTokenRoute
   '/api/native/v1/eleven-speak': typeof ApiNativeV1ElevenSpeakRoute
@@ -206,7 +198,6 @@ export interface FileRoutesById {
   '/api/speak': typeof ApiSpeakRoute
   '/api/translate-stream': typeof ApiTranslateStreamRoute
   '/api/weather': typeof ApiWeatherRouteWithChildren
-  '/api/public/readings': typeof ApiPublicReadingsRoute
   '/api/weather/place': typeof ApiWeatherPlaceRoute
   '/api/native/v1/dictation-token': typeof ApiNativeV1DictationTokenRoute
   '/api/native/v1/eleven-speak': typeof ApiNativeV1ElevenSpeakRoute
@@ -232,7 +223,6 @@ export interface FileRouteTypes {
     | '/api/speak'
     | '/api/translate-stream'
     | '/api/weather'
-    | '/api/public/readings'
     | '/api/weather/place'
     | '/api/native/v1/dictation-token'
     | '/api/native/v1/eleven-speak'
@@ -256,7 +246,6 @@ export interface FileRouteTypes {
     | '/api/speak'
     | '/api/translate-stream'
     | '/api/weather'
-    | '/api/public/readings'
     | '/api/weather/place'
     | '/api/native/v1/dictation-token'
     | '/api/native/v1/eleven-speak'
@@ -280,7 +269,6 @@ export interface FileRouteTypes {
     | '/api/speak'
     | '/api/translate-stream'
     | '/api/weather'
-    | '/api/public/readings'
     | '/api/weather/place'
     | '/api/native/v1/dictation-token'
     | '/api/native/v1/eleven-speak'
@@ -305,7 +293,6 @@ export interface RootRouteChildren {
   ApiSpeakRoute: typeof ApiSpeakRoute
   ApiTranslateStreamRoute: typeof ApiTranslateStreamRoute
   ApiWeatherRoute: typeof ApiWeatherRouteWithChildren
-  ApiPublicReadingsRoute: typeof ApiPublicReadingsRoute
   ApiNativeV1DictationTokenRoute: typeof ApiNativeV1DictationTokenRoute
   ApiNativeV1ElevenSpeakRoute: typeof ApiNativeV1ElevenSpeakRoute
   ApiNativeV1LexiconRoute: typeof ApiNativeV1LexiconRoute
@@ -393,13 +380,6 @@ declare module '@tanstack/react-router' {
       path: '/api/weather'
       fullPath: '/api/weather'
       preLoaderRoute: typeof ApiWeatherRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/readings': {
-      id: '/api/public/readings'
-      path: '/api/public/readings'
-      fullPath: '/api/public/readings'
-      preLoaderRoute: typeof ApiPublicReadingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/weather/place': {
@@ -510,7 +490,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSpeakRoute: ApiSpeakRoute,
   ApiTranslateStreamRoute: ApiTranslateStreamRoute,
   ApiWeatherRoute: ApiWeatherRouteWithChildren,
-  ApiPublicReadingsRoute: ApiPublicReadingsRoute,
   ApiNativeV1DictationTokenRoute: ApiNativeV1DictationTokenRoute,
   ApiNativeV1ElevenSpeakRoute: ApiNativeV1ElevenSpeakRoute,
   ApiNativeV1LexiconRoute: ApiNativeV1LexiconRoute,

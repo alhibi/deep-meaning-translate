@@ -161,8 +161,6 @@ npm run preview          # serve the built Worker on Node
   support; Reference links open only on request. Status fields must not claim human review until a
   real review happened.
 
-- `expo/` is a separate phone app ("صدى"), not today's Android build (that stays the Capacitor shell under `android/`); its rules live in `expo/AGENTS.md` — why: two products must not share UI, storage or prompts.
-
 ### Android shell (added 2026-11-16)
 
 - The Capacitor plugin proxy is **not a thenable**. Never return it from an async function or resolve a promise with it: its fallback getter builds `then()` and the bridge rejects. Use `asNonThenable()` from `src/lib/native/plugin.ts` for every plugin, including `LinguaTts` — this defect shipped in 1.0.2 and silently disabled all persistence.

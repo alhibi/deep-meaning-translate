@@ -1,5 +1,0 @@
-# صدى — the separate phone app (added 2026-12-17)
-
-- `expo/` is a **second, independent product** ("صدى", tone readings), not the Android build of today: the Capacitor shell under `android/` stays today's installed app. They share no UI code, storage keys or prompts; `expo/` has its own toolchain (`tsgo --noEmit`, `bun run lint`, `bun test` from `expo/`) and is ignored by the root eslint/prettier/vitest — why: the owner asked for a standalone app, and mixing the two would break today's one-screen contract.
-- Its only server surface is `POST /api/public/readings` (`src/lib/translation/readings*.ts`): prompt beside parser, `runAnalysis` with the `full` profile, its own `takeReadingsToken` budget, bounded body, origin check (no Origin = installed app; browsers only from this project's hosts). A reply is a result only when all four tones arrive in the right scripts; the phone never shows invented or partial readings — why: the no-fake-translation rule applies to every product in this repository.
-

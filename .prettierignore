@@ -9,6 +9,3 @@ routeTree.gen.ts
 
 # Vendored plan notes (authored elsewhere, kept verbatim)
 .lovable
-
-# Separate phone app with its own toolchain
-expo

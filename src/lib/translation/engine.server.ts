@@ -49,18 +49,13 @@ async function providerFor(brain: Brain = DEFAULT_BRAIN): Promise<TranslationPro
 export async function runAnalysis(
   system: string,
   user: string,
-  opts: {
-    signal?: AbortSignal | undefined;
-    chars?: number | undefined;
-    /** "full" (no reasoning pass) for an answer a person is waiting on; default "analysis". */
-    profile?: "analysis" | "full" | undefined;
-  } = {},
+  opts: { signal?: AbortSignal | undefined; chars?: number | undefined } = {},
 ): Promise<string> {
   const { chat, deepseekKey } = await import("./providers/deepseek.server");
   const key = deepseekKey();
   if (!key) throw new TranslationError("auth", "The analysis provider is not configured.");
   return chat(key, system, user, {
-    profile: opts.profile ?? "analysis",
+    profile: "analysis",
     signal: opts.signal,
     chars: opts.chars ?? user.length,
   });
